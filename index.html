@@ -116,6 +116,44 @@
       setTimeout(type, delay);
     }
     setTimeout(type, 600);
+
+    // ── Cursor trail ──────────────────────────────────────
+    const DOTS = 7;
+    const dots = Array.from({ length: DOTS }, () => {
+      const d = document.createElement('div');
+      d.className = 'cursor-trail';
+      document.body.appendChild(d);
+      return { el: d, x: 0, y: 0 };
+    });
+    let mx = 0, my = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateTrail() {
+      dots.forEach((dot, i) => {
+        const anchor = i === 0 ? { x: mx, y: my } : dots[i - 1];
+        dot.x += (anchor.x - dot.x) * 0.35;
+        dot.y += (anchor.y - dot.y) * 0.35;
+        dot.el.style.transform = `translate(${dot.x}px, ${dot.y}px)`;
+        dot.el.style.opacity = (1 - i / DOTS) * 0.18;
+      });
+      requestAnimationFrame(animateTrail);
+    })();
+
+    // ── Scroll fade-ins ───────────────────────────────────
+    const fadeEls = [
+      document.querySelector('.portfolio h2'),
+      ...document.querySelectorAll('.nv5-item'),
+      document.querySelector('.footer'),
+    ];
+    fadeEls.forEach((el, i) => {
+      if (!el) return;
+      el.classList.add('scroll-fade');
+      el.style.transitionDelay = `${i * 0.08}s`;
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.scroll-fade').forEach(el => observer.observe(el));
+
   </script>
 </body>
 </html>
