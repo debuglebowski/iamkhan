@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I am Khan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Raleway&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <article class="layout">
+    <div class="home">
+
+      <section class="intro">
+        <div class="intro-content">
+          <h1>I am <span id="typed-word"></span><span class="cursor">|</span></h1>
+          <div class="subtitle-wrapper">
+            <hr>
+            <p class="subtitle">
+              <span>Developer</span>
+              <span>| Designer |</span>
+              <span>Enthusiast</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="portfolio">
+        <div class="section-content">
+          <h2>PROJECTS</h2>
+          <div class="inner-content">
+            <div class="nv5-list">
+              <a href="https://normain.com" target="_blank" class="nv5-item">
+                <div class="nv5-num">01</div>
+                <div class="nv5-logo"><img src="assets/normain.svg" alt="Normain"></div>
+                <div class="nv5-text">
+                  <div class="nv5-title">Normain</div>
+                  <div class="nv5-desc">Trusted insights from complex documents.</div>
+                </div>
+                <span class="nv5-ext">normain.com</span>
+              </a>
+              <a href="https://slay.zone" target="_blank" class="nv5-item">
+                <div class="nv5-num">02</div>
+                <div class="nv5-logo"><img src="assets/slay.svg" alt="SlayZone"></div>
+                <div class="nv5-text">
+                  <div class="nv5-title">Slay Zone</div>
+                  <div class="nv5-desc">Kanban with terminals. Card → Terminal → Agent.</div>
+                </div>
+                <span class="nv5-ext">slay.zone</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="section-content">
+          <h2><s>Developer, designer, founder.</s><span class="about-ai">AI is everything</span></h2>
+          <div class="inner-content">
+          <div class="about-inner">
+            <div class="about-image-wrapper">
+              <video src="assets/output.mp4" class="about-image" autoplay loop muted playsinline></video>
+            </div>
+            <div class="about-text">
+              <p>Twenty years writing code. Fifteen building companies. I work end to end — from the architecture to the experience. Currently focused on Normain and Slay Zone, both bets on how AI changes the nature of software itself.</p>
+              <p>Find me in the footer if you're thinking about the same things.</p>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <h2>I am khan.</h2>
+      <div class="footer-links">
+        <a href="https://github.com/SchlagerKhan" target="_blank" class="footer-link">
+          <img src="https://iamkhan.io/github.6015912a.svg" alt="GitHub">
+        </a>
+        <a href="mailto:hello@iamkhan.io" class="footer-link">
+          <img src="https://iamkhan.io/mail.325df3cb.svg" alt="Email">
+        </a>
+      </div>
+    </footer>
+  </article>
+
+  <script>
+    const words = ['webdesigner', 'tech enthusiast', 'epic', 'good enough', 'swedish', 'Satoshi Nakamoto', 'creative', 'in ketosis', 'aspirin'];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const el = document.getElementById('typed-word');
+
+    function type() {
+      const word = words[wordIndex];
+      if (isDeleting) {
+        charIndex--;
+      } else {
+        charIndex++;
+      }
+      el.textContent = word.substring(0, charIndex);
+
+      let delay = isDeleting ? 60 : 100;
+      if (!isDeleting && charIndex === word.length) {
+        delay = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        delay = 400;
+      }
+
+      setTimeout(type, delay);
+    }
+
+    setTimeout(type, 600);
+  </script>
+</body>
+</html>
