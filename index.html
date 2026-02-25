@@ -87,7 +87,22 @@
   </article>
 
   <script>
-    const words = ['webdesigner', 'tech enthusiast', 'epic', 'good enough', 'swedish', 'Satoshi Nakamoto', 'creative', 'in ketosis', 'aspirin'];
+    const words = [
+      'khan',
+      'a builder',
+      'swedish',
+      'old',
+      'young',
+      'good enough',
+      'an optimistic nihilist',
+      'in ketosis',
+      'AI-first',
+      'not going back',
+      'probably right',
+      'only human',
+      'not done yet',
+      'khan.',
+    ];
     let wordIndex = 0, charIndex = 0, isDeleting = false;
     const el = document.getElementById('typed-word');
 
@@ -96,7 +111,7 @@
       isDeleting ? charIndex-- : charIndex++;
       el.textContent = word.substring(0, charIndex);
       let delay = isDeleting ? 60 : 100;
-      if (!isDeleting && charIndex === word.length) { delay = 1800; isDeleting = true; }
+      if (!isDeleting && charIndex === word.length) { delay = 1000; isDeleting = true; }
       else if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; delay = 400; }
       setTimeout(type, delay);
     }
